@@ -2541,7 +2541,7 @@ RESULTADO:
 }
 #modalCarrito .entrega-opciones{
     display:grid !important;
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     gap:8px !important;
 }
 #modalCarrito .entrega-opcion{
@@ -5031,6 +5031,11 @@ class="modal">
                 <button type="button" class="entrega-opcion" data-entrega="OTRO" onclick="seleccionarEntrega('OTRO')">
                     <strong>📦 Otro destino</strong>
                     <span>Calcular envío</span>
+                </button>
+
+                <button type="button" class="entrega-opcion" data-entrega="COORDINAR" onclick="seleccionarEntrega('COORDINAR')">
+                    <strong>🤝 Coordinar con AKKINO PRIVÉ</strong>
+                    <span>A convenir por WhatsApp</span>
                 </button>
 
             </div>
@@ -9298,9 +9303,14 @@ function seleccionarEntrega(tipo){
     }
     else{
         datos.classList.remove("visible");
-        resumen.textContent = tipo === "PUERTO"
-            ? "✓ Puerto General San Martín — ENVÍO GRATIS"
-            : "✓ San Lorenzo — ENVÍO GRATIS";
+
+        const mensajes = {
+            PUERTO: "✓ Puerto General San Martín — ENVÍO GRATIS",
+            SAN_LORENZO: "✓ San Lorenzo — ENVÍO GRATIS",
+            COORDINAR: "🤝 Entrega a coordinar directamente con AKKINO PRIVÉ por WhatsApp."
+        };
+
+        resumen.textContent = mensajes[tipo] || "";
     }
 }
 
@@ -9317,6 +9327,13 @@ function obtenerDatosEnvio(){
         return {
             valido:true,
             texto:"San Lorenzo — ENVÍO GRATIS"
+        };
+    }
+
+    if(entregaActual === "COORDINAR"){
+        return {
+            valido:true,
+            texto:"Entrega a coordinar directamente con AKKINO PRIVÉ por WhatsApp. Confirmar modalidad, lugar y costo antes de cerrar el pedido."
         };
     }
 
