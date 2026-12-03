@@ -4613,6 +4613,25 @@ RESULTADO:
 }
 </style>
 
+
+<style id="akkino-stock-filter-highlight">
+/* EN STOCK: segundo filtro, con acento verde discreto. */
+.filtros-extra .filtro-extra.filtro-stock{
+    border-color:rgba(91,166,112,.58) !important;
+    color:#a8c9ad !important;
+    box-shadow:inset 0 0 0 1px rgba(91,166,112,.08);
+}
+.filtros-extra .filtro-extra.filtro-stock:hover{
+    border-color:rgba(110,190,130,.82) !important;
+    color:#d0e7d3 !important;
+}
+.filtros-extra .filtro-extra.filtro-stock.activo{
+    background:rgba(69,135,82,.18) !important;
+    border-color:#6da879 !important;
+    color:#bfe0c4 !important;
+}
+</style>
+
 </head>
 
 
@@ -5918,13 +5937,13 @@ function mostrarSubcategorias(){
 
             "TODOS",
 
+            "EN STOCK",
+
             "MASCULINOS",
 
             "FEMENINOS",
 
-            "UNISEX",
-
-            "EN STOCK"
+            "UNISEX"
 
         ];
 
@@ -5971,7 +5990,7 @@ function mostrarSubcategorias(){
                     filtroExtraActual === filtro
                     ? "activo"
                     : ""
-                }"
+                } ${filtro === "EN STOCK" ? "filtro-stock" : ""}"
                 onclick="
                     seleccionarFiltroExtra(
                         '${escapeJS(filtro)}'
