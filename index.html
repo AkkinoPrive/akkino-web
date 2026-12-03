@@ -6574,26 +6574,22 @@ function precioMayorista(
 ){
 
     /*
-    Nueva escala mayorista:
-    10 a 50  -> columna precio10
-    51 a 250 -> columna precio50
-    +250     -> consultar
-
-    Las columnas 100, 250 y +500 del Sheet se conservan
-    para referencia futura, pero la web utiliza estas dos
-    escalas comerciales.
+    Escalas mayoristas vigentes de AKKINO PRIVÉ:
+    10 a 29 unidades -> $12.300 por unidad
+    30 a 49 unidades -> $12.000 por unidad
+    50 unidades o más -> $11.700 por unidad
     */
 
-    if(cantidad >= 251){
-        return 0;
+    if(cantidad >= 50){
+        return 11700;
     }
 
-    if(cantidad >= 51){
-        return numero(producto.precio50);
+    if(cantidad >= 30){
+        return 12000;
     }
 
     if(cantidad >= 10){
-        return numero(producto.precio10);
+        return 12300;
     }
 
     return 0;
@@ -6603,14 +6599,14 @@ function escalaMayorista(
     total
 ){
 
-    if(total >= 251)
-        return "+250 unidades — CONSULTAR";
+    if(total >= 50)
+        return "+50 unidades";
 
-    if(total >= 51)
-        return "51 a 250 unidades";
+    if(total >= 30)
+        return "30 a 49 unidades";
 
     if(total >= 10)
-        return "10 a 50 unidades";
+        return "10 a 29 unidades";
 
     return `Menos de ${MINIMO_MAYORISTA} unidades`;
 }
@@ -6621,8 +6617,8 @@ function proximaEscala(
 ){
 
     if(total < 10) return 10;
-    if(total < 51) return 51;
-    if(total < 251) return 251;
+    if(total < 30) return 30;
+    if(total < 50) return 50;
 
     return null;
 }
@@ -7563,13 +7559,6 @@ function mostrarProductos(
                                 )}
 
                                 ${
-                                    totalPedido >= 251
-                                    ?
-                                    `
-                                    <br>
-                                    Precio mayorista: CONSULTAR
-                                    `
-                                    :
                                     siguiente
                                     ?
                                     `
@@ -8056,9 +8045,7 @@ function actualizarCarrito(){
 
 
     totalBarra.textContent =
-        modoActual === "mayorista" && total >= 251
-        ? "TOTAL A COTIZAR"
-        : `TOTAL ${dinero(
+        `TOTAL ${dinero(
             totalPedidoBarra
         )}`;
 
@@ -8974,7 +8961,7 @@ function actualizarResumenCarrito(){
         let totalFinal =
             0;
 
-        const consultarMayorista = total >= 251;
+        const consultarMayorista = false;
 
         if(!consultarMayorista){
             carrito.forEach(
@@ -9538,9 +9525,7 @@ function enviarWhatsApp(){
                 const unidadesMayorista = totalUnidades();
 
                 precioUnitario =
-                    unidadesMayorista >= 251
-                    ? 0
-                    : precioMayorista(
+                    precioMayorista(
                         producto,
                         Math.max(
                             unidadesMayorista,
@@ -9626,7 +9611,7 @@ function enviarWhatsApp(){
             totalUnidades();
 
         const consultarMayorista =
-            unidades >= 251;
+            false;
 
 
         if(!consultarMayorista){
