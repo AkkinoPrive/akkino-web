@@ -11,6 +11,10 @@ content="width=device-width, initial-scale=1.0">
 
 <title>AKKINO | Catálogo Oficial</title>
 
+<!-- Precarga de la portada correcta según el dispositivo -->
+<link rel="preload" as="image" href="portada-akkino-pc-navidad.webp" type="image/webp" media="(min-width: 701px)" fetchpriority="high">
+<link rel="preload" as="image" href="portada-akkino-mobile-navidad.webp" type="image/webp" media="(max-width: 700px)" fetchpriority="high">
+
 <link
 rel="icon"
 type="image/png"
@@ -119,7 +123,7 @@ body{overflow-x:hidden;}
     }
     .akkino-portada-artboard{
         width:100vw;
-        aspect-ratio:928 / 1600;
+        aspect-ratio:941 / 1672;
         height:auto;
     }
     .akkino-portada-picture{
@@ -4570,8 +4574,18 @@ RESULTADO:
 <section id="landingPage" class="landing-page" aria-label="Portada AKKINO Privé">
     <div class="akkino-portada-artboard">
         <picture class="akkino-portada-picture">
-            <source media="(max-width: 700px)" srcset="portada-akkino-mobile.png">
-            <img src="portada-akkino.png" alt="AKKINO Privé — Inspiraciones en 60 ml" class="akkino-portada-img">
+            <source
+                media="(max-width: 700px)"
+                type="image/webp"
+                srcset="portada-akkino-mobile-navidad.webp">
+            <img
+                src="portada-akkino-pc-navidad.webp"
+                alt="AKKINO Privé — Inspiraciones en 60 ml"
+                class="akkino-portada-img"
+                width="1672"
+                height="941"
+                fetchpriority="high"
+                decoding="async">
         </picture>
         <!-- Zonas transparentes alineadas sobre la botonera incluida en la imagen -->
         <button class="portada-hotspot portada-particular" type="button"
